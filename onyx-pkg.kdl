@@ -3,7 +3,7 @@ package {
     author "ODIT Contributors" 
     url "https://github.com/pigeonowo/odit_onyx_sdk" 
     description "Official Onyx SDK and Host ABI for building sandboxed WASM plugins for Onyx Editor (odit)." 
-    version "1.0.0" 
+    version "1.1.0" 
 }
 
 config {
