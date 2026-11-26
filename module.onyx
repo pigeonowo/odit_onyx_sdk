@@ -1,0 +1,8 @@
+// =============================================================================
+// ODIT Plugin SDK Package Entrypoint (`odit_sdk`)
+// =============================================================================
+// Loaded automatically via `#load "./../lib/packages"` when added as a
+// dependency in `onyx-pkg.kdl`. Provides `odit.abi` and `odit.sdk`.
+
+#load "./abi.onyx"
+#load "./plugin_sdk.onyx"
