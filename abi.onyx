@@ -421,13 +421,10 @@ DebugState :: struct {
 // -----------------------------------------------------------------------------
 // 9. Plugin-Side Foreign Imports (`#foreign "odit_host"`)
 // -----------------------------------------------------------------------------
-// Only compiled into WASM plugins (`-r custom`). The native host implements
-// every function below through the Wasmer bridge (`native/wasm_host.c` +
-// `src/plugin/host_abi.onyx`).
+// Unconditionally visible so `onyx lsp` and `onyx check` (which default to
+// `-r onyx`) resolve every `odit.abi.*` symbol cleanly without false errors.
 
-#if runtime.runtime != .Onyx {
-
-    #foreign "odit_host" {
+#foreign "odit_host" {
         // ---- A. Host Core, Logging & Command Palette ----
 
         host_log              :: (level: u32, msg_ptr: u32, msg_len: u32) -> void ---
@@ -516,8 +513,6 @@ DebugState :: struct {
         debug_start             :: (entry_ptr: u32, entry_len: u32) -> i32 ---
         debug_command           :: (cmd: u32) -> i32 ---
         debug_get_state         :: (out_ptr: u32, out_cap: u32) -> i32 ---
-    }
-
 }
 
 // -----------------------------------------------------------------------------

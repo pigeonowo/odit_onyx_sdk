@@ -165,7 +165,7 @@ decode_event :: (event_type: u32, payload_ptr: u32, payload_len: u32) -> Event {
     }
 }
 
-#if runtime.runtime == .Js && !#defined(main.main) {
+#if !#defined(main.main) {
     #inject main {
         main :: () {}
     }
