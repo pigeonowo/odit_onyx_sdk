@@ -1,12 +1,13 @@
 package {
-    name "odit_sdk"
-    author "ODIT Contributors"
-    url ""
-    description "Official Onyx SDK and Host ABI for building sandboxed WASM plugins for Onyx Editor (odit)."
-    version "0.1.0"
+    name "odit_sdk" 
+    author "ODIT Contributors" 
+    url "" 
+    description "Official Onyx SDK and Host ABI for building sandboxed WASM plugins for Onyx Editor (odit)." 
+    version "1.0.0" 
 }
 
 config {
-    dependency_source_path "./lib"
-    dependency_binary_path "./bin"
+    dependency_source_path "./lib" 
+    dependency_binary_path "./bin" 
 }
+
