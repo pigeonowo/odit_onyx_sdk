@@ -27,9 +27,13 @@ ODIT automatically discovers `.wasm` plugins from:
 2. `~/.config/odit/plugins/` (user-installed plugins — survives `odit` upgrades)
 3. `$ODIT_HOME/plugins/` (built-in plugins)
 
-## SDK Highlights
+## SDK Highlights (ABI v1.1.0)
 - **Declarative lifecycle:** `@sdk.Plugin.{...}`, `@sdk.PluginInit`, `@sdk.PluginShutdown`, `@sdk.PluginEvent`, `@sdk.PluginRender`
 - **Typed events:** `sdk.Event` union (`.Command`, `.ActiveFileChanged`, `.BufferModified`, `.CursorMoved`, `.DebugStateChanged`, ...)
-- **Scoped UI macros:** `sdk.on_click(...) { ... }`, `sdk.card(...) { ... }`, `sdk.scroll_area(...) { ... }`, `sdk.clipped(...) { ... }`
+- **Editor editing & selection:** `sdk.editor_insert_text`, `sdk.editor_get_selection`, `sdk.editor_replace_range`, `sdk.editor_save`
+- **UI & layout:** `sdk.vstack`, `sdk.hstack`, `sdk.checkbox`, `sdk.slider_f32`, `sdk.draw_text_wrapped`, `sdk.tooltip`, `sdk.ui_scale`, `sdk.table_row_y`, `sdk.is_clicked` / `is_double_clicked` / `is_hovered`
+- **Scoped UI macros:** `sdk.on_click(...) { ... }`, `sdk.card(...) { ... }`, `sdk.scroll_area(...) { ... }`, `sdk.clipped(...) { ... }`, `sdk.table(...) { ... }`
+- **Global plugin storage, clipboard & URLs:** `sdk.storage_read` / `storage_write` / `storage_delete` (`~/.config/odit/plugin_data/<id>/`), `sdk.get_clipboard` / `set_clipboard`, `sdk.open_url`
+- **Workspace & async HTTP:** `sdk.workspace_file_exists`, `workspace_delete_file`, `workspace_mkdir`, `sdk.http_fetch(url)` (stream via `proc_poll`/`proc_read`)
 - **Settings in `Ctrl+,`:** `sdk.register_setting(key, label, kind, default)`, `sdk.get_setting_f32 / _i32 / _bool / get_setting`
-- **Audio playback:** `sdk.audio_load_memory(#file_contents "sfx.mp3", ".mp3")` + `sdk.audio_play(handle, vol)`
+- **Media:** `sdk.texture_load_memory(#file_contents "icon.png", ".png")`, `sdk.audio_load_memory(#file_contents "sfx.mp3", ".mp3")` + `sdk.audio_play(handle, vol)`
